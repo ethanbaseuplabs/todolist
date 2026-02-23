@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="./main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <span>TD</span>
+        </div>
+        <div class="sidebar__title">
+          <span class="sidebar__title-main">FlowTasks</span>
+          <span class="sidebar__title-sub">Personal todo cockpit</span>
+        </div>
+      </div>
+
+      <div class="sidebar__nav">
+        <div class="sidebar__section-label">Views</div>
+        <div class="sidebar__item sidebar__item--active">
+          <div class="sidebar__item-main">
+            <span>Today</span>
+          </div>
+          <span class="sidebar__pill sidebar__pill--accent" id="sidebar-today-count">0</span>
+        </div>
+        <div class="sidebar__item">
+          <div class="sidebar__item-main">
+            <span>Upcoming</span>
+          </div>
+          <span class="sidebar__pill" id="sidebar-upcoming-count">0</span>
+        </div>
+        <div class="sidebar__item">
+          <div class="sidebar__item-main">
+            <span>Completed</span>
+          </div>
+          <span class="sidebar__pill" id="sidebar-completed-count">0</span>
+        </div>
+
+        <div class="sidebar__section-label">Lists</div>
+        <div class="sidebar__item">
+          <div class="sidebar__item-main">
+            <span>Inbox</span>
+          </div>
+        </div>
+        <div class="sidebar__item">
+          <div class="sidebar__item-main">
+            <span>Personal</span>
+          </div>
+        </div>
+        <div class="sidebar__item">
+          <div class="sidebar__item-main">
+            <span>Work</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <span>Focus streak: <strong id="focus-streak">0</strong> d</span>
+        <div class="sidebar__quota-bar">
+          <div class="sidebar__quota-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search-wrapper">
+          <div class="search-icon">⌕</div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search tasks by name, notes, or priority…"
+          />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="night-mode-toggle" type="button">
+            <span>☾</span>
+            <span>Night</span>
+          </button>
+          <button class="btn-icon" type="button">
+            <div class="avatar">
+              <span>JD</span>
+            </div>
+          </button>
+          <button class="btn-icon btn-icon--primary" id="logout-btn" type="button">
+            <span>Log out</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Left: Todo editor & list -->
+        <section class="card">
+          <div class="card__header">
+            <div class="card__title">
+              Today’s Tasks
+              <span class="chip" id="chip-total">0 items</span>
+            </div>
+            <div class="card__meta">
+              <span id="chip-remaining">0 open</span>
+              <span class="dot"></span>
+              <span id="chip-done">0 done</span>
+            </div>
+          </div>
+
+          <form class="todo-form" id="todo-form">
+            <div class="field-group">
+              <label class="field-label" for="todo-title">Task</label>
+              <input
+                class="field-input"
+                id="todo-title"
+                name="title"
+                type="text"
+                placeholder="e.g. Prepare weekly status report"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="todo-priority">Priority</label>
+              <select class="field-select" id="todo-priority" name="priority">
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">&nbsp;</label>
+              <button class="btn-primary" type="submit" id="todo-submit">
+                <span id="todo-submit-label">Add task</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="todo-list">
+            <div class="todo-list__header">
+              <span>Tasks</span>
+              <span id="todo-list-caption">Nothing scheduled yet</span>
+            </div>
+            <div class="todo-list__body" id="todo-list">
+              <div class="todo-empty-state" id="todo-empty">
+                <span>+</span>
+                <div>No tasks yet.</div>
+                <div>Add your first task to get started.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Summary / filters -->
+        <aside class="card">
+          <div class="card__header">
+            <div class="card__title">
+              Snapshot
+            </div>
+            <div class="card__meta">
+              <span>Local session</span>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div>
+              <div class="summary-metrics">
+                <div class="metric-pill">
+                  <span class="metric-label">Total</span>
+                  <span class="metric-value" id="metric-total">0</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="metric-label">Open</span>
+                  <span class="metric-value" id="metric-open">0</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="metric-label">Done</span>
+                  <span class="metric-value" id="metric-done">0</span>
+                </div>
+              </div>
+              <p class="summary-note">
+                This board is stored in your browser only. Use it as a fast, disposable workspace
+                while you’re iterating.
+              </p>
+            </div>
+
+            <div>
+              <div class="field-label">Quick filters</div>
+              <div class="filters">
+                <button
+                  type="button"
+                  class="filter-pill filter-pill--active"
+                  data-filter="all"
+                  id="filter-all"
+                >
+                  All
+                </button>
+                <button type="button" class="filter-pill" data-filter="open" id="filter-open">
+                  Open
+                </button>
+                <button type="button" class="filter-pill" data-filter="done" id="filter-done">
+                  Done
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  data-filter="priority-high"
+                  id="filter-priority-high"
+                >
+                  <span class="filter-dot filter-dot--high"></span>
+                  High
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  data-filter="priority-medium"
+                  id="filter-priority-medium"
+                >
+                  <span class="filter-dot filter-dot--medium"></span>
+                  Medium
+                </button>
+                <button
+                  type="button"
+                  class="filter-pill"
+                  data-filter="priority-low"
+                  id="filter-priority-low"
+                >
+                  <span class="filter-dot filter-dot--low"></span>
+                  Low
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label">Session timeline</div>
+              <div class="timeline">
+                <div class="timeline-row">
+                  <span>Progress</span>
+                  <div class="timeline-bar">
+                    <div class="timeline-bar-fill" id="timeline-progress"></div>
+                  </div>
+                </div>
+                <div class="timeline-row">
+                  <span id="timeline-label">0% completed</span>
+                  <span id="timeline-count">0 / 0</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary btn-primary--ghost" id="clear-all">
+              Clear all tasks
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
+
